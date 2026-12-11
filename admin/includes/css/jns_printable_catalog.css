@@ -1,0 +1,8 @@
+.jns-catalog-form .row { margin-bottom: 14px; }
+.jns-catalog-form label { font-weight: 600; }
+.jns-catalog-form .checkbox-inline { font-weight: normal; margin-right: 16px; }
+.jns-catalog-chunk-form { margin: 16px 0 28px; }
+.jns-catalog-chunk-form .jns-chunk-input { display: inline-block; width: 90px; margin: 0 8px; }
+@media print {
+  .jns-catalog-form, .jns-catalog-chunk-form { display: none; }
+}
