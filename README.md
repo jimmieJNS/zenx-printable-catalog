@@ -1,36 +1,39 @@
 # zenX Printable Catalog
 
-Printable catalog / PDF builder by category and/or brand, with pictures, prices, model and stock. Large catalogs are built in chunks so the page does not time out.
+Admin printable catalog builder for Zen Cart 2.2.x, encapsulated plugin.
 
-- **Version:** v1.0.0
-- **Requires:** Zen Cart 2.2.0–2.2.2
-- **Author:** zenX
-- **Repository:** `jimmieJNS/zenx-printable-catalog` (to be created — see the setup checklist in the main zenx repo)
+- **Tools > Printable Catalog**: pick a category and/or brand (or all products)
+- Choose pictures, prices, model and stock; search and sort options
+- Print view with print CSS, plus PDF download when the FPDF library is present in your admin
+- Large catalogs are built in chunks so the page does not time out
+- Creates no tables, settings or files; no core files modified
+
+## License
+GNU General Public License v2.0. See LICENSE.
 
 ## Install
 
-1. Download the latest release zip from this repo's [Releases](../../releases) page.
-2. In Zen Cart admin go to **Tools > Plugin Manager**, click **Upload**, and upload the zip.
-3. Find the plugin in the list and click **Install**, then **Enable** it.
-4. Configure it as described in [INSTRUCTIONS.md](INSTRUCTIONS.md).
+1. Back up your store files and database first, and test on a copy of your store if you can.
+2. Unzip the package and upload the `JnsPrintableCatalog` folder into your Zen Cart `zc_plugins/` directory so the plugin files sit at exactly `zc_plugins/JnsPrintableCatalog/v1.0.0/` (with `manifest.php` inside that `v1.0.0` folder). Do not copy its `admin/` or `catalog/` files into your store's core folders — this is an encapsulated plugin and no core files are edited.
+3. In Zen Cart admin go to **Modules > Plugin Manager**, find **zenX Printable Catalog**, and click **Install**.
+4. If your admin profile does not see the new menu item, go to **Admin > Admins > Admin Profiles**, edit your profile, and tick the new page (the Superuser profile is granted automatically).
+5. Open **Tools > Printable Catalog**, pick a category and/or brand, choose pictures/prices/model/stock, then open the print view or download the PDF. PDF download uses the FPDF library if your Zen Cart admin includes it (`admin/includes/classes/fpdf/fpdf.php`); if it does not, the plugin says so and the print view (print to PDF from your browser) still works.
 
-## What it does
+## Upgrade
 
-Printable catalog / PDF builder by category and/or brand, with pictures, prices, model and stock. Large catalogs are built in chunks so the page does not time out.
+1. Back up files and database.
+2. Replace the contents of `zc_plugins/JnsPrintableCatalog/v1.0.0/` with the new package's `v1.0.0` contents (or, for a future version, upload the new version folder beside the old one, e.g. `zc_plugins/JnsPrintableCatalog/v1.1.0/`).
+3. In **Modules > Plugin Manager**, run **Upgrade** if offered, otherwise **Install** again. The installer is idempotent: existing tables, settings and data are kept, and only missing pieces are created.
+- This plugin no longer removes any other plugin's admin menu pages on install. If an older build removed Printable Price List menu pages on your store, reinstalling that plugin (or re-registering its pages) brings them back; its old `PL_*` configuration rows were left untouched.
 
-No other plugin required.
+## Uninstall
 
-Full step-by-step instructions — every setting, where it lives, and day-to-day use — are in **[INSTRUCTIONS.md](INSTRUCTIONS.md)**.
+In **Modules > Plugin Manager**, select **zenX Printable Catalog** and click **Uninstall**, then delete the `zc_plugins/JnsPrintableCatalog/` folder if Plugin Manager leaves it behind. Uninstalling removes the admin page registration only. No other plugin's pages or settings are touched.
 
-## Support
+## Purge / data retention
 
-Please report problems by opening an **Issue** on this repo (once it is published). Include your Zen Cart version, the plugin version, and the steps to reproduce the problem.
+Retained after uninstall: nothing. This plugin creates no tables, no configuration keys and no files (PDF thumbnails use temporary files that are deleted immediately). There is nothing to purge; deleting `zc_plugins/JnsPrintableCatalog/` after uninstall removes it completely. In the SQL below, replace `prefix_` with your store's actual `DB_PREFIX` value from `includes/configure.php` (on many stores it is empty, in which case delete `prefix_` entirely). Take a database backup before running any purge SQL; purging is permanent and cannot be undone by reinstalling.
 
-## Contributing
+## External services
 
-Pull requests are welcome. Please keep changes focused, test them on a clean Zen Cart install, and update INSTRUCTIONS.md if a setting changes.
-
-## License
-
-Licensed under the **GNU General Public License v2.0** (the same licence Zen Cart itself uses) — see [LICENSE](LICENSE).
-
+None. No external service is contacted and no data leaves your store; the catalog is built from your own product data, and images are read from your own `images/` folder.

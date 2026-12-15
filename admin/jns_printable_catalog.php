@@ -32,7 +32,18 @@ if ($action === 'print' || $action === 'pdf') {
     $products = JnsPrintableCatalog::products($p);
 
     if ($action === 'pdf') {
-        require_once DIR_WS_CLASSES . 'fpdf/fpdf.php';
+        // FPDF ships with some Zen Cart admin installs, not all. Without it,
+        // say so and point at the print view instead of fataling.
+        if (!class_exists('FPDF', false)) {
+            $fpdf = (defined('DIR_WS_CLASSES') ? DIR_WS_CLASSES : '') . 'fpdf/fpdf.php';
+            if ($fpdf !== '' && is_file($fpdf)) require_once $fpdf;
+        }
+        if (!class_exists('FPDF', false)) {
+            header('Content-Type: text/plain; charset=utf-8');
+            echo 'PDF download needs the FPDF library (admin/includes/classes/fpdf/fpdf.php), '
+                . 'which this store does not have. Use the Print view instead and print to PDF from your browser.';
+            exit;
+        }
 
         $pdfText = static function (string $text): string {
             $converted = iconv('UTF-8', 'Windows-1252//TRANSLIT//IGNORE', $text);

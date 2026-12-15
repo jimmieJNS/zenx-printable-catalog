@@ -163,7 +163,11 @@ class JnsPrintableCatalog
         ][$p['sort']];
         $offset = ($p['chunk'] - 1) * $p['chunk_size'];
         $binds = [];
-        $sql = 'SELECT p.products_id, p.products_model, p.products_mpn, p.products_image,'
+        // products_mpn is not a column on every Zen Cart build.
+        global $db;
+        $mpn = $db->Execute("SHOW COLUMNS FROM " . TABLE_PRODUCTS . " LIKE 'products_mpn'")->EOF
+            ? "'' AS products_mpn" : 'p.products_mpn';
+        $sql = 'SELECT p.products_id, p.products_model, ' . $mpn . ', p.products_image,'
             . ' p.products_price, p.products_quantity, p.products_status,'
             . ' p.product_is_call, p.product_is_free, p.products_priced_by_attribute,'
             . ' pd.products_name, m.manufacturers_name,'
